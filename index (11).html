@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slap Showdown</title>
+<meta name="claude:search" content="A cartoon slap contest game. Players take turns aiming, setting power and bracing, against the computer or a friend on one screen. Drawn competitors face off at a table on a stage with referees and a crowd.">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#cfe8ff;--ink:#14213d;--card:#fff;--hot:#e8355e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17213c;--ink:#f3f6ff;--card:#25325a}}
+:root[data-theme="dark"]{--bg:#17213c;--ink:#f3f6ff;--card:#25325a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,sans-serif;text-align:center;padding:16px}
+main{max-width:520px;margin:auto}
+h1{font-family:Bungee,Impact,sans-serif;font-size:2rem;margin:4px 0 16px}
+.row{display:flex;justify-content:space-between;gap:16px}
+.p{flex:1}
+.hp{height:16px;background:var(--card);border:2px solid var(--ink);margin:6px 0}
+.hp i{display:block;height:100%;width:100%;background:#2bb673;transition:width .4s}
+#stage{width:100%;display:block;margin-top:8px;border-radius:10px}
+.head{transition:transform .12s .4s}.mouth{transform-origin:0 22px}
+.give #hd{transform:translate(-22px,6px) rotate(-26deg)}.give #hd .mouth{transform:scale(.9,2.4)}
+.take{animation:shake .5s .45s}
+@keyframes shake{20%{transform:translateX(18px) rotate(4deg);filter:brightness(2)}50%{transform:translateX(-10px) rotate(-2deg)}80%{transform:translateX(5px)}}
+#fill{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,#ffc93c,#e8355e)}
+.wrap{overflow:hidden;border-radius:10px;background:#000;margin-top:8px}.wrap #stage{margin:0;display:block}
+.red{transition:opacity .1s .45s}.give #hd .red{opacity:.55}
+.give #spray{animation:spray .6s .45s}@keyframes spray{0%{opacity:1}100%{opacity:0;transform:translate(45px,20px)}}
+#fall{transform-origin:260px 320px}
+.ko.give #fall{animation:fall 1.3s .6s ease-in forwards}.ko.give #oarm{opacity:0;transition:opacity .4s .9s}
+@keyframes fall{30%{transform:rotate(-8deg)}100%{transform:translate(-60px,290px) rotate(-55deg)}}
+#yh{transform-origin:260px 350px;transition:transform .12s .45s}.take #yh{transform:translate(-14px,4px) rotate(-22deg)}
+.ko.take #you{animation:youfall 1.2s .7s ease-in forwards}@keyframes youfall{100%{transform:translateY(200px)}}
+.wrap{position:relative}.wrap:before,.wrap:after{content:"";position:absolute;left:0;right:0;height:5%;background:#000;z-index:2;transition:height .25s}
+.wrap:before{top:0}.wrap:after{bottom:0}.cine:before,.cine:after{height:11%}
+.wrap #stage{transition:scale .25s}.cine #stage{scale:1.15;transform-origin:50% 30%}
+#title,#flash{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0}
+#title{display:flex;flex-direction:column;justify-content:center;color:#fff;font:2rem Bungee,Impact,sans-serif;text-shadow:0 3px 0 #000,0 0 24px #000}
+#title small{font:700 1rem Rubik,sans-serif}#title.on{animation:title 1.7s forwards}@keyframes title{0%{opacity:0;transform:scale(1.8)}15%,80%{opacity:1;transform:none}100%{opacity:0}}
+#flash{background:#fff}#flash.on{animation:flash .3s}@keyframes flash{0%{opacity:.85}}
+.cam{animation:cam 3s infinite}@keyframes cam{0%,93%,100%{opacity:0}96%{opacity:1}}
+#ladder p{background:var(--card);margin:4px;padding:8px;border-radius:8px}#ladder .next{outline:3px solid var(--hot);font-weight:700}
+@media(prefers-reduced-motion:reduce){#title.on,#flash.on,.cam{animation-duration:.01s;animation-iteration-count:1}#title.on{animation:none;opacity:0}.cine #stage{scale:1}}
+#coinb.flip{animation:flip 1.4s ease-out}@keyframes flip{40%{transform:translateY(-50px) rotateX(900deg)}100%{transform:rotateX(1800deg)}}
+#coinb{width:90px;height:90px;margin:8px auto;border-radius:50%;background:radial-gradient(#ffe58a,#c99718);border:5px solid #8a6a10;color:#4a3500;font:1rem/80px Bungee,sans-serif}
+#meter{position:relative;height:30px;border:3px solid var(--ink);background:var(--card);margin:8px 0}#meter i{display:block;height:100%;width:0;background:var(--hot)}#meter s{position:absolute;top:0;height:100%;left:45%;width:30%;background:#2bb67366}
+#bell{font-size:2.5rem;transition:transform .1s}#act{touch-action:none;user-select:none}
+body{background:radial-gradient(circle at 50% 0,#2b2f55,#07070d 70%) #07070d;color:#fff;min-height:100%;--ink:#fff;--card:#1a1c2e}main{max-width:640px}
+h1{font-style:italic;text-shadow:0 0 18px #e8355e}
+.p{background:linear-gradient(90deg,#c8102e,#1a1c2e);transform:skewX(-10deg);padding:6px 10px;text-align:left;border-bottom:3px solid #ffc93c}
+.p+.p{background:linear-gradient(270deg,#1553c0,#1a1c2e);text-align:right}
+.hp{height:14px}.hp i{background:linear-gradient(#ffe58a,#f0a500)}
+button{background:linear-gradient(#ff4d6d,#a80c2a);transform:skewX(-6deg);box-shadow:0 4px 0 #000}
+.wrap{border:2px solid #ffc93c;box-shadow:0 0 30px #e8355e66}
+#fall,#you{filter:drop-shadow(-3px 0 0 #ff3d6e99) drop-shadow(3px 0 0 #3dc8ff99)}
+.beam{transform-origin:var(--o) 0;animation:beam 4s ease-in-out infinite alternate}@keyframes beam{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.pyro{position:absolute;bottom:0;width:6px;height:6px;border-radius:50%;background:#ffd23f;box-shadow:0 0 12px 4px #ff7a00;pointer-events:none;z-index:2;animation:pyro 1s ease-out forwards}
+@keyframes pyro{to{translate:var(--x) var(--y);opacity:0}}
+@media(prefers-reduced-motion:reduce){.beam{animation:none}.pyro{display:none}}
+#stage{touch-action:none}.now #hd,.now .red{transition-delay:0s!important}.now.give #spray{animation-delay:0s}
+.jump{animation:jump .5s 4}@keyframes jump{50%{transform:translateY(-26px)}}
+#msg{min-height:3em;font-weight:700;font-size:1.15rem}
+#bar{position:relative;height:36px;border:3px solid var(--ink);background:var(--card);margin:8px 0 16px}
+#zone{position:absolute;left:42%;width:16%;height:100%;background:#ffc93c}
+#mark{position:absolute;width:8px;height:100%;background:var(--hot);left:0}
+button{font:1.2rem Bungee,Impact,sans-serif;padding:14px 22px;margin:4px;background:var(--hot);color:#fff;border:3px solid var(--ink);border-radius:10px;cursor:pointer}
+button:disabled{opacity:.4}
+button:focus-visible{outline:4px solid #ffc93c}
+@media(prefers-reduced-motion:reduce){.head,.hp i{transition:none}.take{animation:none!important}.ko.take #you{opacity:.2}}
+</style></head><body><main>
+<h1>Slap Showdown</h1>
+<div class="row"><div class="p" id="p0"><strong id="n0"></strong><div class="hp"><i></i></div></div>
+<div class="p" id="p1"><strong id="n1"></strong><div class="hp"><i></i></div></div></div>
+<div class="wrap"><svg id="stage" viewBox="0 0 520 420" role="img" aria-label="Two competitors at a table on a stage, with two referees and a crowd"></svg><div id="flash"></div><div id="title" aria-live="polite"></div></div>
+<p id="msg" aria-live="polite">Aim, then set your power. Tap or press space.</p>
+<div id="bar"><div id="fill"></div><div id="zone"></div><div id="mark"></div></div>
+<button id="go" hidden></button><button id="cel" hidden>Celebrate!</button>
+<div id="ladder" hidden></div>
+<div id="coin" hidden><div id="coinb">?</div><button data-s="Heads">Heads</button><button data-s="Tails">Tails</button></div>
+<div id="gym" hidden><div id="bell">🏋️</div><div id="meter"><i></i><s></s></div><button id="act"></button></div>
+<div id="up" hidden><button data-u="0">Lift weights: power</button><button data-u="1">Neck drills: chin</button><button data-u="2">Grip trainer: aim</button></div>
+<div id="cust" hidden><svg id="pv" viewBox="-90 -50 180 210" width="180" aria-label="Your fighter"></svg><p id="lv"></p>
+<button data-c="k">Skin</button><button data-c="h">Hair</button><button data-c="s">Shirt</button><button data-c="b">Beard</button><button data-c="f">Size</button></div>
+<div id="menu"><button id="cbtn">Customize</button><button id="car">Career</button><button id="solo">Play the computer</button><button id="duo">2 players</button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+
+function E(x,y,rx,ry,f){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`}
+function P(d,f,w){return w?`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="${d}" fill="${f}"/>`}
+const skin=[["#f6caa4","#b97a56"],["#b57a52","#6b3f27"],["#e5ab82","#96603f"],["#8d5a3b","#4a2a19"]];
+function head(k,hair,beard){const g=`url(#s${k})`,d=skin[k][1],O="#2a150e";
+const S=(p,f,w=1.3)=>`<path d="${p}" fill="${f}" stroke="${O}" stroke-width="${w}" stroke-linejoin="round"/>`;
+return S("M-27 12L-31 50Q0 64 31 50L27 12Z",g)+P("M-18 22Q0 46 18 22L19 34Q0 52-19 34Z",d)
++S("M-24-6Q-32-10-30 4Q-28 14-22 12ZM24-6Q32-10 30 4Q28 14 22 12Z",g)
++S("M-25-14C-27-42 27-42 25-14Q34 14 25 28Q14 42 0 42Q-14 42-25 28Q-34 14-25-14Z",g,1.6)+P("M-18 33Q0 46 18 33","#0004",2.5)+E(-17,12,8,6,"#e0605030")+E(17,12,8,6,"#e0605030")+E(0,-21,14,7,"#fff3")+E(0,8,3.5,4,"#fff4")+E(-10,-2,.8,.8,"#fff")
++P("M25-14Q34 14 25 28Q14 42 0 42Q24 26 16-8Z","#0002")
++(beard?P("M-26 14Q-20 42 0 42Q20 42 26 14Q14 26 0 18Q-14 26-26 14Z","#3a2418bb"):"")
++S("M-25-6L-27-26Q-16-44 8-40Q30-38 26-6L20-22Q0-18-19-24Z",hair)
++P("M-19-11L-4-7M4-7L19-11",O,4)+E(-11,-1,5,2.6,"#fff")+E(11,-1,5,2.6,"#fff")+E(-10,-1,2.2,2.4,O)+E(10,-1,2.2,2.4,O)
++P("M-18-4L-4-3M4-3L18-4",O,2)+P("M1-2L4 12L-5 13",O,2)
++`<ellipse class="red" cx="13" cy="11" rx="9" ry="7" fill="#d2202c" opacity="0"/><g class="mouth">${S("M-11 21Q0 18 11 20L7 25Q0 27-8 25Z","#7c2f2f",2)}</g>`}
+function body(x,y,k,shirt,hair,beard,id,noArm,fat=!!id){const X=fat?56:44;const g=`url(#s${k})`;
+const ink=(p,w)=>P(p,"#111",w+5);
+return `<g transform="translate(${x} ${y})"><g transform="scale(${fat?1.35:1} 1)">`+`<path d="M-54 190L-52 80Q-48 56-18 45L0 58L18 45Q48 56 52 80L54 190Z" fill="${g}" stroke="#111" stroke-width="3"/>`
++`<path d="M-32 190L-34 92L-27 52L-15 47Q0 82 15 47L27 52L34 92L32 190Z" fill="${shirt}" stroke="#111" stroke-width="3"/>`
++P("M16 80L30 96L29 188L14 188Z","#0004")+(fat?E(0,142,40,44,shirt)+E(-10,128,18,20,"#fff2")+P("M-33 164Q0 196 33 164","#0005",4)+E(0,170,2,3,"#0006"):"")
++"</g>"+(noArm?[1]:[-1,1]).map(m=>{const p=`M${m*X} 74Q${m*(X+18)} 110 ${m*(X+8)} 150`;return P(p,"#111",26)+P(p,g,22)+`<ellipse cx="${m*(X+8)}" cy="156" rx="13" ry="15" fill="${g}" stroke="#111" stroke-width="2"/>`}).join("")+`<g ${id?`id="${id}" class="head"`:""}>${head(k,hair,beard)}</g></g>`}
+function stripes(x,y,k,hair){let t="";for(let i=-36;i<=36;i+=18)t+=P(`M${x+i} ${y+70}V${y+180}`,"#111",8);
+return body(x,y,k,"#eee",hair,false)+`<g opacity=".85">${t}</g>`}
+let art='<defs>'+skin.map((c,i)=>`<radialGradient id="s${i}" cx=".4" cy=".35" r=".8"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient>`).join("")
++'<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9813f"/><stop offset="1" stop-color="#4f2c12"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="1.6"/></filter><radialGradient id="vig" r=".7"><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".75"/></radialGradient><radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#05060d"/><stop offset="1" stop-color="#2a1b45"/></linearGradient></defs><rect width="520" height="420" fill="url(#bg)"/>';
+art+=P("M40 0L0 260H170ZM480 0L350 260H520Z","#fff1");
+art+='<g filter="url(#blur)">';for(let r=0;r<3;r++)for(let i=0;i<19;i++){const x=i*29+(r%2)*14,y=48+r*30+(i*7%9),c=["#4b3b52","#2f4057","#57403a","#3d4a3f"][(i+r)%4];
+art+=E(x,y+24,15,17,c)+E(x,y,8,10,skin[(i*3+r)%4][1])+E(x,y-6,9,5,"#140d0b");if((i+r*2)%7==0)art+=P(`M${x+9} ${y+18}L${x+17} ${y-12}`,c,5)}
+art+='</g>';[60,170,350,460].forEach(x=>art+=E(x,12,40,30,"url(#glow)")+E(x,12,7,5,"#fff"));art+='<rect y="135" width="520" height="7" fill="#c9a227"/><rect y="142" width="520" height="278" fill="#1b1d2b"/>';
+function hand(k){return `<path d="M-16 30C-20 18-26 10-39-5C-45-15-36-22-29-14L-19-3L-21-37C-22-47-11-47-10-38L-8-15L-8-49C-8-59 4-59 4-49L4-16L8-46C9-55 20-53 19-44L16-13L22-33C25-41 34-37 31-29L25 4C23 18 19 24 17 30Z" fill="${skin[k][0]}" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>`+P("M-14 8Q-2 18 14 6",skin[k][1],2)}
+const SH=["#1f4fa3","#a61e3c","#2e8b57","#e07b00","#6a2c91","#222"],HC=["#0d0a08","#5a3a1a","#d9b45a","#b23a1a","#ddd","#2a6fd6"];
+let me={k:0,h:0,s:0,b:1,f:0};const mine=()=>[me.k,SH[me.s],HC[me.h],!!me.b];
+let view=0,career=false,wins=0,up=[0,0,0];
+const F=[["Tiny Tony",[2,"#2e8b57","#5a3a1a",false]],["Big Bruno",[0,"#a61e3c","#222",true]],["Mad Marco",[1,"#e07b00","#111",true]],["The Freezer",[2,"#2a9fd6","#ddd",false]],["King Kong Kev",[3,"#6a2c91","#000",true]]].map(([name,look])=>({name,look}));
+try{const d=JSON.parse(localStorage.getItem("slapCareer"));if(d){wins=d.wins;up=d.up;me=d.me||me;if(d.rec)rec=d.rec}}catch(e){}
+let rec={w:0,l:0,t:0,cash:0,res:[],last:""};
+function save(){try{localStorage.setItem("slapCareer",JSON.stringify({wins,up,me,rec}))}catch(e){}}
+function back(v){const [k,shirt,hair]=v?[1,"#a61e3c","#0d0a08"]:mine(),g=`url(#s${k})`,w=v||me.f?1.3:1,A=n=>`<path id="${n}" fill="none" stroke-linecap="round" stroke="${n==="yk"?"#111":skin[k][n==="yo"?1:0]}"/>`;
+return `<g id="you"><g transform="translate(260 420) scale(1.4) translate(-260 -420)"><g transform="translate(260 0) scale(${w} 1)"><path d="M-60 420L-56 372Q-50 344-18 338H18Q50 344 56 372L60 420Z" fill="${shirt}" stroke="#111" stroke-width="3"/></g>`
++`<g id="yh"><g transform="translate(260 312)"><path d="M-18 10L-20 38H20L18 10Z" fill="${g}"/>`+E(-31,0,6,11,g)+E(31,0,6,11,g)+E(0,-4,31,35,g)+`<path d="M-31 2Q-36-44 0-42Q36-44 31 2Q20 22 0 20Q-20 22-31 2Z" fill="${hair}" stroke="#111" stroke-width="2"/></g></g>`
++`</g><g id="yarm">${A("yk")+A("yo")+A("yi")}<g id="mine">${hand(k,true)}</g></g></g>`}
+function draw(v){view=v;const o=1-v,who=career?F[wins%5].look:o?[1,"#a61e3c","#0d0a08",false]:mine();
+$("stage").innerHTML=art.replace("#2a1b45",career?VC[wins%5]:"#2a1b45")+[[40,60],[200,45],[330,95],[490,70],[120,110]].map(([x,y],i)=>`<circle class="cam" style="animation-delay:${i*.7}s" cx="${x}" cy="${y}" r="7" fill="url(#glow)" opacity="0"/>`).join("")+[[90,"#ff3d6e"],[430,"#3dc8ff"]].map(([x,c],i)=>`<path class="beam" style="--o:${x}px;animation-delay:-${i*2}s" d="M${x} 0L${x-45} 250H${x+45}Z" fill="${c}" opacity=".16"/>`).join("")
++`<g font-family="Bungee,Impact" text-anchor="middle" fill="#fff"><rect x="150" y="8" width="220" height="50" rx="4" fill="#0b0d1c" stroke="#ffc93c" stroke-width="3"/><text x="260" y="30" font-size="17">SLAP SHOWDOWN</text><text x="260" y="49" font-size="11" fill="#ffc93c">${career?"VS "+F[wins%5].name.toUpperCase():"MAIN EVENT"}</text></g>`
++stripes(55,95,2,"#777")+stripes(465,95,3,"#111")
++`<g id="fall"><g transform="translate(260 72) scale(1.3)">${body(0,0,...who,"hd",true,o||career?true:!!me.f)}</g></g>`
++'<path d="M105 250H415L520 420H0Z" fill="url(#wood)"/><path d="M105 250H415" stroke="#c9914f" stroke-width="6"/>'+[270,292,318].map(y=>P(`M60 ${y}Q180 ${y-9} 280 ${y}T470 ${y}`,"#0003",2)).join("")
++`<g id="oarm"><path id="armk" fill="none" stroke="#111" stroke-linecap="round"/><path id="armo" fill="none" stroke="${skin[who[0]][1]}" stroke-linecap="round"/><path id="armi" fill="none" stroke="${skin[who[0]][0]}" stroke-linecap="round"/><g id="theirs">${hand(who[0],true)}</g></g>`
++back(v)
++'<rect width="520" height="420" fill="url(#vig)" pointer-events="none"/><g id="spray" opacity="0">'+[[0,0],[18,-12],[30,6],[14,20],[40,-4],[26,-28]].map(([x,y])=>E(295+x,82+y,3,2,"#dff4ff")).join("")+'</g><g id="ret" opacity="0" fill="none" stroke="#ffe14d" stroke-width="3"><circle r="13"/><path d="M-20 0H20M0-20V20"/></g>'}
+const K=[[0,177,268,0,.6],[.3,90,130,-30,.9],[.52,222,248,120,1.5],[.7,335,290,140,1.2],[1,177,268,0,.6]];
+const M=[[0,405,385,20,1.1],[.3,465,265,50,1.3],[.52,292,110,-45,1.2],[.7,180,135,-80,1.1],[1,405,385,20,1.1]];
+function arm(keys,t,hid,ids,sx,sy,bend){let i=1;while(t>keys[i][0])i++;const a=keys[i-1],b=keys[i],m=(t-a[0])/(b[0]-a[0]),[,x,y,r,z]=a.map((v,j)=>v+(b[j]-v)*m);
+$(hid).setAttribute("transform",`translate(${x} ${y}) rotate(${r}) scale(${z})`);
+const rad=r*Math.PI/180,wx=x-Math.sin(rad)*26*z,wy=y+Math.cos(rad)*26*z,p=`M${sx} ${sy}Q${(sx+wx)/2+bend} ${(sy+wy)/2} ${wx} ${wy}`;
+[34,29,23].forEach((w,j)=>{$(ids[j]).setAttribute("d",p);$(ids[j]).setAttribute("stroke-width",w*(.67+z*.55))})}
+const theirPose=t=>arm(K,t,"theirs",["armk","armo","armi"],187,168,-17),myPose=t=>arm(M,t,"mine",["yk","yo","yi"],333,339,45);
+function pose(t){theirPose(t);myPose(t)}
+const VC=["#1d3b2a","#3b2417","#16324f","#4a1622","#5a4510"],VN=["Church Hall","Dockside Gym","Ice Palace","Grand Arena","World Final"],NK=["The Warm-up","The Wall","The Wildcard","Ice Cold","The Champion"],PZ=[500,1500,4000,10000,50000];
+function pyro(){const w=$("stage").parentNode;for(let i=0;i<40;i++){const p=document.createElement("i");p.className="pyro";p.style.left=(i%2?8:90)+"%";p.style.setProperty("--x",rnd(-50,50)+"px");p.style.setProperty("--y",-rnd(80,280)+"px");p.style.animationDelay=rnd(0,.4)+"s";w.appendChild(p);setTimeout(()=>p.remove(),1600)}}
+function card(big,small){if(/Knockout|Champion/.test(big)||small.includes(" at the "))pyro();const t=$("title");t.innerHTML=big+"<small>"+small+"</small>";t.className="";void t.offsetWidth;t.className="on"}
+let ac;function thud(v){try{ac=ac||new AudioContext();const n=ac.sampleRate*.18|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**4;const src=ac.createBufferSource(),g=ac.createGain();src.buffer=b;g.gain.value=v;src.connect(g);g.connect(ac.destination);src.start()}catch(e){}}
+function impact(v){const w=$("stage").parentNode;thud(v);w.classList.add("cine");const fl=$("flash");fl.className="";void fl.offsetWidth;fl.className="on";setTimeout(()=>w.classList.remove("cine"),800)}
+function ladder(){$("cel").hidden=true;$("menu").hidden=$("up").hidden=$("go").hidden=true;$("cust").hidden=true;$("ladder").hidden=false;const n=wins%5,titles=wins/5|0;
+$("ladder").innerHTML=`<h2>Season ${(wins/5|0)+1}</h2><div>Record ${rec.w}-${rec.l}. Titles ${rec.t}. Earnings $${rec.cash.toLocaleString()}.</div><small>Win 4 of 5 to take the belt. ${rec.last?"Last: "+rec.last:""}</small>`+F.map((o,i)=>`<p class="${i===n?"next":""}">${i<n?(rec.res[i]?"Won: ":"Lost: "):""}${o.name}, “${NK[i]}”<br><small>${VN[i]}, $${PZ[i].toLocaleString()} purse</small></p>`).join("")+`<button id="fight">Fight</button><button id="back">Menu</button>`;$("back").onclick=()=>{$("ladder").hidden=true;$("menu").hidden=false};
+$("fight").onclick=()=>{start(true,true);card(F[n].name,"“"+NK[n]+"” at the "+VN[n])}}
+function swinger(f){const t0=performance.now();(function g(n){let e=n-t0;e=e<470?e:Math.max(470,e-250);const t=Math.min(1,Math.max(0,e/900));f(t);if(t<1)requestAnimationFrame(g)})(t0)}
+draw(0);pose(0);
+let n=0,tot,rd,pen,warned,foul=false,rage,acc,timer,solo,hp,att,phase,power,pos=0,dir=1,last=0,names,lock=false;
+function start(s,c){$("cel").hidden=true;$("ladder").hidden=true;$("cust").hidden=true;career=!!c;solo=s;$("up").hidden=true;hp=[100,100];rage=[0,0];n=0;tot=[0,0];rd=[0,0];pen=[0,0];warned=[0,0];att=0;names=c?["You",F[wins%5].name]:s?["You","Computer"]:["Player 1","Player 2"];
+[0,1].forEach(i=>$("n"+i).textContent=names[i]);bars();$("stage").setAttribute("class","");$("menu").hidden=true;$("go").hidden=true;draw(0);pose(0);phase="coin";
+$("coin").hidden=false;$("bar").style.visibility="hidden";$("coinb").textContent="?";$("coinb").className="";
+document.querySelectorAll("[data-s]").forEach(b=>b.disabled=false);$("msg").textContent=(s?"Call the coin toss.":"Player 1, call the coin toss.")}
+function toss(call){document.querySelectorAll("[data-s]").forEach(b=>b.disabled=true);const r=Math.random()<.5?"Heads":"Tails";att=r===call?0:1;$("coinb").className="flip";
+setTimeout(()=>{$("coinb").textContent=r;$("msg").textContent=r+"! "+names[att]+(names[att]==="You"?" slap":" slaps")+" first."},1400);
+setTimeout(()=>{$("coin").hidden=true;$("go").hidden=false;swing()},2700)}
+function bars(){[0,1].forEach(i=>$("n"+i).textContent=names[i]+" "+hp[i]+(rage[i]>=100?" ⚡ Haymaker ready":""));[0,1].forEach(i=>document.querySelector("#p"+i+" .hp i").style.width=hp[i]+"%")}
+const cpu=()=>solo&&att===1,rnd=(a,b)=>a+Math.random()*(b-a);
+function set(p,text,label){phase=p;$("bar").style.visibility=cpu()?"hidden":"visible";pos=0;dir=1;$("msg").textContent=text;$("go").textContent=label;
+lock=solo&&((p!=="brace"&&att===1)||(p==="brace"&&att===0));$("go").disabled=lock;
+$("ret").setAttribute("opacity",p==="aim"&&!lock?1:0);
+$("zone").hidden=p!=="brace";$("mark").hidden=p==="power";$("fill").style.width=0;$("mark").style.left=0}
+function swing(){$("stage").classList.remove("now");draw(solo?0:att);pose(0);
+set("power",`Round ${(n>>1)+1}. `+(cpu()?names[1]+" is the striker…":names[att]+" to strike. Click when the bar is full."),"Power up");
+if(cpu())timer=setTimeout(()=>{const L=career?Math.min(6,wins%5+(wins/5|0)*.8):1.5;launch(rnd(.1+L*.09,.7+L*.07),rnd(.25+L*.08,.8+L*.05))},1100)}
+let swung=false,t0=0,pressed=0;
+function launch(a,p){acc=a;power=p;swung=false;t0=pressed=0;const d=1-att;
+set("brace",cpu()?"Watch the hand. Tap Brace just before it hits!":names[d]+": watch the hand. Tap Brace just before it hits!","Brace");
+$("bar").style.visibility="hidden";
+if(lock)timer=setTimeout(()=>resolveBrace(career?rnd(wins%5*.1,.4+wins%5*.12):rnd(.1,.8)),900);
+else timer=setTimeout(()=>{swung=true;t0=performance.now();const c=d===view?"take":"give";
+if(acc)$("stage").classList.add(c);swinger(d===view?theirPose:myPose);
+timer=setTimeout(()=>{const e=pressed?Math.abs(pressed-t0-370):999;resolveBrace(pressed>=t0&&e<110?.8:pressed>=t0&&e<220?.45:0)},470)},rnd(900,2200))}
+function resolveBrace(block){clearTimeout(timer);const d=1-att;set("wait","","…");$("go").disabled=true;
+const boost=!career?1:att===0?1+.1*up[0]:Math.max(.5,1-.08*up[1]);const perfect=acc>.9&&power>.9,hay=false;
+const human=!solo||d===0,flinch=human&&pressed&&(t0?pressed<t0:performance.now()-pressed>700);
+if(flinch){if(warned[d]++)pen[d]++;}
+const dmg=acc&&!foul?Math.round((8+40*acc*(.35+.65*power))*(1-.6*block)*boost*(perfect?1.25:1)*(hay?1.5:1)):0;
+if(hay)rage[att]=0;
+if(dmg&&(hay||perfect))setTimeout(()=>card(hay?"Haymaker!":"Perfect!",dmg+" damage"),470);hp[d]=Math.max(0,hp[d]-dmg);rd[att]+=dmg;if(foul)pen[att]++;
+const el=$("stage"),c=d===view?"take":"give",ko=hp[d]===0;
+if(dmg){el.classList.add(c);if(!swung)swinger(c==="take"?theirPose:myPose);setTimeout(()=>impact(.3+.5*power),swung?0:460);if(ko)setTimeout(()=>card("Knockout!",names[att]+(names[att]==="You"?" win":" wins")),1300);if(ko)el.classList.add("ko")}
+$("msg").textContent=dmg?"Accuracy "+Math.round(acc*100)+"%, power "+Math.round(power*100)+"%, "+(block>=.8&&!lock?"great brace, ":"")+"blocked "+Math.round(block*60)+"%. "+dmg+" damage.":foul?"Foul! That hit outside the cheek area. 1 point off.":"Missed! The slap hit air.";
+if(flinch)$("msg").textContent+=warned[d]>1?" Flinching foul: 1 point off "+names[d]+".":" "+names[d]+" gets a flinching warning.";
+foul=false;
+setTimeout(bars,450);
+setTimeout(()=>{let end=ko,how="Knockout! ";
+if(!ko&&++n%2===0){const gap=Math.abs(rd[0]-rd[1]),sc=[0,1].map(i=>(rd[i]>=rd[1-i]?10:gap>=20?8:9)-pen[i]);
+sc.forEach((v,i)=>tot[i]+=v);rd=[0,0];pen=[0,0];
+if(n>=6&&tot[0]!==tot[1]){end=true;att=tot[0]>tot[1]?0:1;how=`Judges' decision, ${Math.max(...tot)}-${Math.min(...tot)}. `;card("Decision",how)}
+else card("Round "+n/2,`${names[0]} ${sc[0]}, ${names[1]} ${sc[1]}`)}
+if(end){phase="over";victory();$("msg").textContent=how+names[att]+(names[att]==="You"?" win!":" wins!");$("go").hidden=true;$("menu").hidden=false;
+if(career){const i=wins%5,won=att===0,season=(wins/5|0)+1;rec.res[i]=won;won?(rec.w++,rec.cash+=PZ[i]):rec.l++;wins++;
+if(i===4){const n5=rec.res.filter(Boolean).length,champ=n5>=4;if(champ){rec.t++;rec.cash+=50000}rec.last=`Season ${season}: ${n5}-${5-n5}${champ?", champion":""}`;rec.res=[];$("msg").textContent+=" "+rec.last+".";if(champ)card("Champion!",`You won the season ${season} belt`)}
+save();if(won){$("menu").hidden=true;$("up").hidden=false;$("msg").textContent+=" Pick a drill."}else $("msg").textContent+=" Press Career for your next fight."}}
+else{el.classList.remove(c);att=d;swing()}},ko?2400:2000)}
+let armed=false,px=0,py=0,pt=0;
+function grab(p){power=p;armed=false;pressed=0;swung=false;phase="swing";$("bar").style.visibility="hidden";
+$("go").textContent="Brace";$("go").disabled=solo;
+$("msg").textContent="Your hand follows your mouse or finger. Pull it to the right, then swipe across the face!"+(solo?"":" Defender: tap Brace or space just before it lands.")}
+function steer(e){if(phase!=="swing")return;const r=$("stage").getBoundingClientRect(),x=(e.clientX-r.left)*520/r.width,y=(e.clientY-r.top)*420/r.height,t=performance.now(),h=[x,y,Math.max(-60,Math.min(35,(330-x)*-.35)),1.2];
+arm([[0,...h],[1,...h]],0,"mine",["yk","yo","yi"],333,339,45);
+if(armed&&px>296&&x<=296){const cy=py+(y-py)*(px-296)/(px-x);if(Math.abs(cy-92)<55){contact(cy,(px-x)/Math.max(8,t-pt));return}armed=false}
+if(x>325)armed=true;px=x;py=y;pt=t}
+function contact(y,speed){foul=y<76||y>122;acc=Math.max(.15,1-Math.abs(y-92)/60);power*=Math.max(.35,Math.min(1,speed/.9));swung=true;
+const gap=performance.now()-pressed,block=solo?(career?rnd(wins%5*.1,.4+wins%5*.12):rnd(.1,.8)):!pressed?0:gap<220?.8:gap<450?.45:0;
+$("stage").classList.add("now");resolveBrace(block);setTimeout(()=>{if(phase!=="over")myPose(1)},500)}
+function victory(){const L=att===1?(career?F[wins%5].look:[1,"#a61e3c","#0d0a08",false]):mine(),fat=att===1||!!me.f,X=fat?56:44,
+limb=(p,c)=>P(p,"#111",28)+P(p,c,23),g=`url(#s${L[0]})`;
+$("stage").setAttribute("class","");$("stage").innerHTML=art
++`<g id="champ">${body(270,130,...L,"win",true,fat)}${limb(`M${270-X} 204Q165 165 175 75`,g)}`+E(175,66,17,19,g)+'</g>'
++stripes(105,150,2,"#777")+limb("M149 224Q185 170 175 100",`url(#s2)`)+E(175,96,13,11,"url(#s2)");
+$("cel").hidden=false}
+$("cel").onclick=()=>{const c=$("champ");c.classList.remove("jump");void c.getBoundingClientRect();c.classList.add("jump");pyro();thud(.6);card(names[att],"Winner!")};
+function press(){if(lock)return;const mid=Math.abs(pos-50);
+if(phase==="aim"){acc=Math.max(0,1-mid/30);set("power",names[att]+": now click when the power bar is full.","Slap")}
+else if(phase==="power")grab(pos/100);
+else if(phase==="swing"){if(!solo&&!pressed){pressed=performance.now();$("go").textContent="Braced"}}
+else if(phase==="brace"&&!pressed){pressed=performance.now();$("go").textContent="Braced";if(!swung)$("msg").textContent="Too early! You flinched."}}
+function tick(t){const dt=Math.min(40,t-last);last=t;
+if((phase==="aim"||phase==="power"||phase==="brace")&&!lock){pos+=dir*dt*(phase==="power"?.16:.11)*(career&&att===0?Math.max(.55,1-.08*up[2]):1);if(pos>100){pos=100;dir=-1}if(pos<0){pos=0;dir=1}
+if(phase==="aim")$("ret").setAttribute("transform",`translate(${278+(pos-50)*1.6} 86)`);
+if(phase==="power")$("fill").style.width=pos+"%";else $("mark").style.left="calc("+pos+"% - "+pos*.08+"px)"}
+requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+$("go").onclick=()=>{if(phase!=="brace"&&phase!=="swing")press()};$("stage").onpointermove=steer;$("go").onpointerdown=()=>{if(phase==="brace"||phase==="swing")press()};$("stage").onpointerdown=e=>{if(phase==="brace")press();else steer(e)};function preview(){$("pv").innerHTML=body(0,0,...mine(),"me",false,!!me.f);$("lv").textContent=`Career record ${rec.w}-${rec.l}. Power ${up[0]}, chin ${up[1]}, aim ${up[2]}.`}
+$("cbtn").onclick=()=>{$("cust").hidden=!$("cust").hidden;preview()};
+const N={k:4,h:6,s:6,b:2,f:2};
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c;me[c]=(me[c]+1)%N[c];save();preview();draw(0);pose(0)});
+$("car").onclick=ladder;
+let G;
+function train(u){$("up").hidden=true;$("gym").hidden=false;$("meter").firstChild.style.width=0;$("meter").lastChild.hidden=u!==2;$("bell").textContent=["🏋️","🚨","✊"][u];G={u,on:false,v:0,n:0,t:0,held:0};
+$("act").textContent=["Lift!","Start","Hold to squeeze"][u];$("msg").textContent=["Get 20 reps in 5 seconds. Tap as fast as you can.","Press Start, then tap the moment the light turns red. 3 quick ones pass.","Hold and release to keep your grip in the green for 3 seconds. You have 8."][u]}
+function done(ok){const u=G.u;clearInterval(G.id);clearTimeout(G.w);G=null;$("act").disabled=true;
+if(ok){up[u]++;save()}$("msg").textContent=ok?"Level up!":"Not quite. Try again.";
+setTimeout(()=>{$("act").disabled=false;if(ok){$("gym").hidden=true;ladder()}else train(u)},1200)}
+function light(){$("bell").textContent="⚪";G.go=0;G.w=setTimeout(()=>{$("bell").textContent="🔴";G.go=performance.now()},rnd(800,2500))}
+function down(){if(!G||$("act").disabled)return;G.on=true;const fill=$("meter").firstChild;
+if(G.u===0){if(!G.id)G.id=setInterval(()=>{if((G.t+=.1)>=5)done(false)},100);G.n++;fill.style.width=G.n*5+"%";$("bell").style.transform=G.n%2?"translateY(-18px)":"none";$("act").textContent=G.n+" reps";if(G.n>=20)done(true)}
+else if(G.u===1){if(!G.id){G.id=1;$("act").textContent="Brace!";light()}else if(!G.go||performance.now()-G.go>500)done(false);else{clearTimeout(G.w);fill.style.width=++G.n*33.4+"%";G.n>=3?done(true):light()}}
+else if(!G.id)G.id=setInterval(()=>{G.v=Math.max(0,Math.min(100,G.v+(G.on?3:-3)));fill.style.width=G.v+"%";if(G.v>=45&&G.v<=75)G.held+=.05;G.t+=.05;$("act").textContent=G.held.toFixed(1)+" / 3.0 s";if(G.held>=3)done(true);else if(G.t>=8)done(false)},50)}
+const lift=()=>{if(G)G.on=false};
+$("act").onpointerdown=down;$("act").onpointerup=$("act").onpointerleave=$("act").onpointercancel=lift;
+$("act").onkeydown=e=>{if((e.code==="Space"||e.code==="Enter")&&!e.repeat){e.preventDefault();down()}};$("act").onkeyup=lift;
+document.querySelectorAll("#up button").forEach(b=>b.onclick=()=>train(+b.dataset.u));
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>toss(b.dataset.s));
+$("solo").onclick=()=>start(true);$("duo").onclick=()=>start(false);
+addEventListener("keydown",e=>{if(e.code==="Space"&&!$("go").hidden){e.preventDefault();if(!e.repeat)press()}});
+</script></body></html>
